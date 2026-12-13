@@ -1,0 +1,43 @@
+# Speedball 2 sound effects: which sound plays for each game event.
+#
+#   event     source         gain  voice  priority
+#
+# source:   sound:N      the Amiga game's sound number N (0-55), as its sound driver plays it: the
+#                        samples, pitches, volumes and channels its script gives (from the remake's
+#                        Resources/Amiga.dmp, copied into the project folder)
+#           sound:N@S    the same, cut to S seconds; sound:N+M plays two one after the other
+#           amiga:N      entry N of the Amiga game's sample table, raw, at 8287 Hz
+#           file.wav     any WAV file (mono or stereo, 8/16-bit, any rate), relative to this file
+#           -            no sound for this event
+#   tools/sb2_sound.py --amiga Amiga.dmp --sounds DIR  writes every sound number as DIR/soundNN.wav
+# gain:     1-128 (128: full scale; the two voices add, so about 64-110 leaves headroom)
+# voice:    0 or 1: the mixer has two voices. Speech and long sounds use 0, short effects 1, so an
+#           effect does not cut the announcer off.
+# priority: 0-63: a sound replaces the one playing on its voice only if its priority is at least as high
+#
+# The events are fixed (the game's code plays them by name); the sounds are not. Identified by ear
+# (Dan MacDonald) or from the Amiga game's code (where it calls its sound routine, matched to the ST
+# code the match engine follows); (?) marks the less sure. Everything must fit in SPI RAM (make assets
+# prints each sound's size and stops if it doesn't): hence the cuts and the shared sounds.
+
+getready  sound:46      110  0  6   # "Get ready": the start of each half
+launch    sound:9@0.4   90   1  5   # the kick-off: the launcher (the crowd's sound 1 plays under it in the game)
+horn      sound:2@0.75  90   1  5   # half time, match over
+icecream  sound:10      110  0  7   # half time: "ICE CREAM! ICE CREAM!"
+crowd     sound:4@0.25+44@1.0  100  0  6   # a goal: the ball hits the goal (metallic), then the horn
+throw     sound:3       100  1  3   # a throw (and a goalie's punt)
+jump      sound:29@0.2  80   1  2   # a jump for the ball
+land      -                         # the landing: sound:36 (left out for room)
+slide     sound:5@0.28  100  1  3   # a sliding tackle
+hit       sound:7       100  0  4   # a player knocked down: the game gives each player one of four grunts,
+hit2      sound:7       100  0  4   #   sounds 7, 47, 48, 49 (here one, sound:48 the second, for room)
+hit3      sound:7       100  0  4
+hit4      sound:7       100  0  4
+hurt      sound:7       110  0  6   # a player injured, the medics come on (or sound:47)
+bounce    sound:50@0.3  80   1  1   # the ball off a wall (or sound:4, 14, 16; the game picks one by the ball's speed (?))
+electro   electro.wav  70  1  30     # not among the Amiga sounds: a synthesised stand-in (tools/make_buzz.py)
+mult      sound:24@0.4  80   1  2   # the score multiplier lit
+star      sound:17@0.35 80   1  2   # a star lit
+token     sound:28@0.22 90   1  3   # a token picked up
+coin      sound:21      90   1  3   # a coin picked up
+equip     sound:28@0.22 90   1  3   # equipment picked up: the token's (sound:33, for room)
