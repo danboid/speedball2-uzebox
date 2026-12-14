@@ -2,7 +2,9 @@
 
 A port of Speedball 2: Brutal Deluxe (The Bitmap Brothers, 1990) to the Uzebox with 128 KB of SPI RAM,
 by Dan MacDonald, based upon Kroah's C# remake "Speedball 2 - WIP 02". It uses video mode 748 and
-KungFUze's sprite blitter.
+[KungFUze's](https://github.com/danboid/kungfuze) sprite blitter.
+
+<img src="Speedball_2_Uzebox.png" alt="Uzebox SB2 screenshot" />
 
 - **The match engine** (`src/match.c`) is a C port of the C# remake, itself a translation of the Atari
   ST game's 68000 code. Its functions keep the original's addresses as names (`sub_EB7A` ...).
@@ -63,7 +65,7 @@ original's 320 × 184 view. Off it, the computer runs him.
 - The Uzebox repository, with `tools/packrom` built.
 - Python 3 with NumPy, SciPy and Pillow.
 - The ST disk image of Speedball 2.
-- For the sound, `Amiga.dmp`.
+- For the sound, `Amiga.dmp` which is included in [Speedball 2 - WIP 02.zip](http://bringerp.free.fr/RE/Files/Speedball%202%20-%20WIP%2002.zip)
 
 The C# remake's zip has both game files in its `Resources/` folder: the disk image is `Speedball 2 -
 Brutal Deluxe (1990)(Bitmap Brothers)[!] - Track 00 filled.st`, and the dump is `Amiga.dmp`. Copy
